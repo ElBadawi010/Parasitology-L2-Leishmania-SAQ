@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced MCQ Exam - Visceral Leishmaniasis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #008080; --secondary: #004d4d; --accent: #ff9800; --bg: #f0f4f8; --text: #2d3436; --white: #ffffff; --success: #2ecc71; --error: #e74c3c; --gray: #7f8fa6; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--bg); color: var(--text); margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .container { background: var(--white); width: 95%; max-width: 700px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); padding: 25px; text-align: center; position: relative; }
+        
+        header h1 { color: var(--primary); margin: 0; font-size: 1.4rem; letter-spacing: 0.5px; }
+        .btn { background: linear-gradient(45deg, var(--primary), var(--secondary)); color: white; border: none; padding: 12px 30px; font-size: 1rem; border-radius: 50px; cursor: pointer; font-family: 'Poppins', sans-serif; margin-top: 15px; transition: transform 0.2s; box-shadow: 0 4px 15px rgba(0,128,128,0.3); font-weight: 600; width: 100%; max-width: 250px; }
+        .btn:hover { transform: scale(1.02); }
+        .btn-gray { background: var(--gray); box-shadow: 0 4px 15px rgba(127,143,166,0.3); }
+        .btn-gray:hover { background: #718093; }
+        .btn-warning { background: linear-gradient(45deg, #e67e22, #d35400); box-shadow: 0 4px 15px rgba(230,126,34,0.3); font-family: 'Cairo', sans-serif; font-size: 1.1rem; max-width: 100%;}
+        
+        .nav-buttons { display: flex; gap: 15px; justify-content: space-between; margin-top: 20px; }
+        .nav-buttons .btn { margin-top: 0; max-width: 48%; }
+        
+        .question-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px; border-bottom: 2px solid #eee; padding-bottom: 10px; gap: 15px;}
+        .question-box { font-size: 1.1rem; font-weight: 600; text-align: left; color: var(--secondary); line-height: 1.5; margin: 0; flex-grow: 1; }
+        
+        .badge { display: inline-block; padding: 5px 12px; border-radius: 50px; font-size: 0.8rem; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; color: white; white-space: nowrap;}
+        .badge-easy { background-color: #2ecc71; }
+        .badge-medium { background-color: #f1c40f; color: #333; }
+        .badge-hard { background-color: #e74c3c; }
+        
+        .difficulty-selector { width: 100%; max-width: 250px; padding: 10px; margin: 15px auto; border-radius: 8px; border: 2px solid var(--primary); font-family: 'Poppins', sans-serif; font-weight: 600; color: var(--secondary); outline: none; cursor: pointer; background: #f8f9fa; }
+        
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .option-btn { background: var(--white); border: 2px solid #e0e0e0; padding: 15px; border-radius: 12px; cursor: pointer; text-align: left; transition: 0.3s; font-weight: 500; color: #555; position: relative; }
+        .option-btn:hover:not(.disabled) { background: #f9f9f9; border-color: var(--primary); }
+        .option-btn.correct { background: #d4edda; border-color: var(--success); color: #155724; }
+        .option-btn.wrong { background: #f8d7da; border-color: var(--error); color: #721c24; }
+        .option-btn.disabled { pointer-events: none; opacity: 0.9; }
+        
+        .explanation-box { display: none; background: #e8f4f8; border-right: 5px solid var(--primary); padding: 15px; margin-top: 20px; text-align: right; direction: rtl; border-radius: 8px; font-family: 'Cairo', sans-serif; font-size: 1rem; line-height: 1.6; }
+        
+        .screen { display: none; animation: fadeIn 0.4s ease; }
+        .screen.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .progress-bar { width: 100%; height: 8px; background: #eee; margin: 20px 0; border-radius: 10px; overflow: hidden; }
+        .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.3s ease; }
+        
+        .contact-card { background: #f8f9fa; border: 1px dashed var(--primary); padding: 20px; border-radius: 12px; margin: 20px 0; }
+        .social-btns { display: flex; gap: 10px; justify-content: center; margin-top: 15px; }
+        .social-link { text-decoration: none; padding: 10px 20px; border-radius: 50px; font-size: 0.9rem; color: white; }
+        .telegram { background: #0088cc; }
+        .whatsapp { background: #25d366; }
+
+        #retry-container { background: #fff3e0; border: 1px solid #ffe0b2; padding: 15px; border-radius: 12px; margin-top: 15px; }
+        #retry-container p { font-family: 'Cairo', sans-serif; color: #d35400; margin: 0 0 10px 0; font-weight: 700; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div id="start-screen" class="screen active">
+        <header>
+            <h1>ElBadawi Med Academy 🩺</h1>
+            <p>Dr. El-Sayed El-Badawy</p>
+        </header>
+        <div style="margin: 25px 0;"><img src="https://cdn-icons-png.flaticon.com/512/3063/3063205.png" width="90"></div>
+        <h3 id="quiz-title-display" style="color:var(--accent);">Medical Exam</h3>
+        <p>30 MCQs | Clinical Cases Included</p>
+        
+        <select id="difficulty-filter" class="difficulty-selector">
+            <option value="all">🌐 All Questions (Mix)</option>
+            <option value="easy">🟢 Easy Only</option>
+            <option value="medium">🟡 Medium Only</option>
+            <option value="hard">🔴 Hard (Clinical Scenarios)</option>
+        </select>
+
+        <button class="btn" onclick="startQuiz()">Start Challenge</button>
+    </div>
+
+    <div id="quiz-screen" class="screen">
+        <div class="progress-bar"><div id="progress" class="progress-fill"></div></div>
+        <div id="timer" style="color:var(--error); font-weight:bold; margin-bottom:10px;"></div>
+        
+        <div class="question-header">
+            <div class="question-box" id="question-text"></div>
+            <span id="difficulty-badge" class="badge"></span>
+        </div>
+        
+        <div class="options" id="options-container"></div>
+        
+        <div id="explanation" class="explanation-box">
+            <strong>💡 دكتور السيد بيوضحلك:</strong><br>
+            <span id="explanation-text"></span>
+        </div>
+        
+        <div class="nav-buttons">
+            <button id="prev-btn" class="btn btn-gray" style="display:none;" onclick="prevQuestion()">⬅️ Previous</button>
+            <button id="next-btn" class="btn" style="display:none;" onclick="nextQuestion()">Next Question ➡️</button>
+        </div>
+    </div>
+
+    <div id="result-screen" class="screen">
+        <h2>Exam Complete!</h2>
+        <div style="font-size:3rem; font-weight:bold; color:var(--primary);" id="final-score">0%</div>
+        <div style="background:var(--accent); color:white; padding:5px 20px; border-radius:20px; font-weight:700; margin-bottom:20px;" id="rank-text">Student</div>
+        
+        <div id="retry-container" style="display: none;">
+            <p>عندك بعض الأخطاء محتاج تراجعها وتتعلم منها يا دكتور!</p>
+            <button id="retry-btn" class="btn btn-warning" onclick="retryMistakes()">أعد محاولة الأسئلة الخاطئة 🔄</button>
+        </div>
+
+        <div class="contact-card">
+            <strong>👨‍⚕️ Send Score to Dr. El-Sayed:</strong>
+            <p style="margin:5px 0 10px 0;">Please forward your result for evaluation.</p>
+            <div style="font-weight:600;">📱 01065615878 | 💬 @ElBadawi010</div>
+            <div class="social-btns">
+                <a href="#" id="tg-share" target="_blank" class="social-link telegram">Telegram</a>
+                <a href="#" id="wa-share" target="_blank" class="social-link whatsapp">WhatsApp</a>
+            </div>
+        </div>
+        <button class="btn" onclick="location.reload()">Return to Main Menu 🔄</button>
+    </div>
+    <footer style="margin-top:25px; font-size:0.8rem; color:#aaa;">Prepared by: Dr. El-Sayed El-Badawy</footer>
+</div>
+
+<audio id="sound-correct" src="https://actions.google.com/sounds/v1/cartoon/magic_chime.ogg"></audio>
+<audio id="sound-wrong" src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg"></audio>
+
+<script>
+    const quizTitle = "Visceral Leishmaniasis Exam";
+
+    const mcqQuestions = [
+        { 
+            question: "What is the primary insect vector responsible for transmitting Visceral Leishmaniasis?", 
+            options: ["Female Anopheles", "Female Sand fly", "Female Culex", "Tsetse fly"], 
+            correct: 1, 
+            explanation: "الناقل الحشري (Insect vector) لمرض الليشمانيا الحشوية هو أنثى ذبابة الرمل (Female sand fly). [Page: 14]",
+            difficulty: "easy"
+        },
+        { 
+            question: "Which stage of Leishmania is considered the primary infective stage when a human is bitten by an infected sand fly?", 
+            options: ["Amastigote", "Filariform larva", "Promastigote", "Sporozoite"], 
+            correct: 2, 
+            explanation: "الطور المعدي (Infective stage) اللي بتنقله ذبابة الرمل في اللدغة هو الـ Promastigote. [Page: 14]",
+            difficulty: "easy"
+        },
+        { 
+            question: "A patient receives a blood transfusion and subsequently develops Visceral Leishmaniasis. Which stage of the parasite was most likely transmitted in the blood?", 
+            options: ["Promastigote", "Amastigote", "Trophozoite", "Merozoite"], 
+            correct: 1, 
+            explanation: "في حالات نقل الدم (Blood transfusion) أو العدوى الخلقية (Congenital)، الطور المعدي بيكون الـ Amastigote اللي موجود جوة الخلايا في الدم. [Page: 14]",
+            difficulty: "hard"
+        },
+        { 
+            question: "Where is the normal habitat for Leishmania parasites within the human body?", 
+            options: ["Red blood cells", "Reticuloendothelial cells (RECs) of viscera", "Afferent lymphatic vessels", "Lumen of the large intestine"], 
+            correct: 1, 
+            explanation: "الـ Habitat بتاع الليشمانيا بيكون في خلايا الـ RECs الموجودة في الأحشاء (viscera) زي الطحال، الكبد، ونخاع العظم. [Page: 14]",
+            difficulty: "medium"
+        },
+        { 
+            question: "Which of the following animals acts as a reservoir host for Visceral Leishmaniasis?", 
+            options: ["Cats and pigs", "Dogs and rodents", "Cattle and sheep", "Monkeys and chimpanzees"], 
+            correct: 1, 
+            explanation: "الكلاب والقوارض (Dogs, rodents) بيعتبروا العائل الخازن (Reservoir host) للمرض. [Page: 14]",
+            difficulty: "easy"
+        },
+        { 
+            question: "Once injected into the human skin, promastigotes are phagocytized by which type of cells?", 
+            options: ["Red Blood Cells", "Eosinophils", "Macrophages", "Lymphocytes"], 
+            correct: 2, 
+            explanation: "أول ما الـ promastigotes تدخل الجلد، الخلايا البلعمية (macrophages) بتبتلعها وتعيش جواها. [Page: 13]",
+            difficulty: "medium"
+        },
+        { 
+            question: "After being phagocytized by macrophages in the human body, what happens to the promastigotes?", 
+            options: ["They die immediately", "They transform into amastigotes", "They transform into filariform larvae", "They exit the cell and enter red blood cells"], 
+            correct: 1, 
+            explanation: "الـ promastigotes بتتحول جوة الـ macrophages إلى طور الـ amastigotes عشان تبدأ تتكاثر. [Page: 13]",
+            difficulty: "medium"
+        },
+        { 
+            question: "How does the female sand fly become infected with Leishmania?", 
+            options: ["By ingesting free-swimming promastigotes in the blood", "By ingesting red blood cells infected with schizonts", "By ingesting macrophages infected with amastigotes", "By inhaling microfilariae from the skin"], 
+            correct: 2, 
+            explanation: "ذبابة الرمل بتتعدي لما تاخد وجبة دم (blood meal) وتحتوي على خلايا macrophages مصابة بـ amastigotes. [Page: 13]",
+            difficulty: "hard"
+        },
+        { 
+            question: "Inside the midgut of the sand fly, the ingested amastigotes transform into:", 
+            options: ["Promastigote stage", "Epimastigote stage", "Trypomastigote stage", "Sporozoite stage"], 
+            correct: 0, 
+            explanation: "جوة معدة الناموسة (midgut)، الـ amastigotes بتتحول للطور المعدي الـ promastigote عشان تتكاثر وتهاجر للخرطوم (proboscis). [Page: 13]",
+            difficulty: "easy"
+        },
+        { 
+            question: "Which of the following is considered the primary skin lesion at the site of infection in Visceral Leishmaniasis?", 
+            options: ["Eschar", "Leishmanioma", "Chancre", "Maculopapular rash"], 
+            correct: 1, 
+            explanation: "أول حاجة بتظهر مكان اللدغة هي آفة جلدية أولية بنسميها (Leishmanioma). [Page: 15]",
+            difficulty: "easy"
+        },
+        { 
+            question: "A child presents with a continuously enlarging abdomen. Examination reveals massive enlargement of certain organs. Which of the following is a hallmark clinical picture of Kala-azar?", 
+            options: ["Pulmonary edema", "Hepatosplenomegaly", "Cardiomegaly", "Enlarged kidneys"], 
+            correct: 1, 
+            explanation: "من أشهر علامات الكالا آزار (Kala-azar) هي تضخم الكبد والطحال (Hepatosplenomegaly). [Page: 15]",
+            difficulty: "easy"
+        },
+        { 
+            question: "A patient with Visceral Leishmaniasis typically experiences what type of fever?", 
+            options: ["Every 48 hours strictly", "Every 72 hours strictly", "Continuous, remittent with a twice-daily rise, or irregular", "Low-grade fever strictly at night"], 
+            correct: 2, 
+            explanation: "الحرارة في الكالا آزار ممكن تكون مستمرة، أو متذبذبة بترتفع مرتين في اليوم (twice-daily rise)، أو غير منتظمة. [Page: 15]",
+            difficulty: "medium"
+        },
+        { 
+            question: "A patient diagnosed with Kala-azar presents with normocytic normochromic anemia. According to the pathogenesis, this is primarily due to:", 
+            options: ["Lack of iron absorption from the intestine", "Decreased erythropoiesis due to infiltration of bone marrow by parasitized macrophages", "Deficient storage of vitamin B12 in the liver", "Destruction of RBCs by circulating toxins"], 
+            correct: 1, 
+            explanation: "الـ Normocytic normochromic anemia بتحصل عشان نخاع العظم (bone marrow) بيتملي بخلايا الـ macrophages المصابة، فبيقل تصنيع الدم (Decreased erythropoiesis). [Page: 16]",
+            difficulty: "hard"
+        },
+        { 
+            question: "In Visceral Leishmaniasis, what causes macrocytic anemia?", 
+            options: ["Hemorrhage from the gums", "Hypersplenism", "Reticuloendothelial hyperplasia of the liver leading to deficient storage of vitamin B12", "Decreased erythropoiesis in the bone marrow"], 
+            correct: 2, 
+            explanation: "الأنيميا الـ Macrocytic بتحصل بسبب تضخم خلايا الكبد (hyperplasia) اللي بيؤدي لنقص تخزين فيتامين B12. [Page: 16]",
+            difficulty: "hard"
+        },
+        { 
+            question: "A patient with Kala-azar develops microcytic anemia. What is the underlying cause according to the lecture?", 
+            options: ["Hemorrhage", "Hypersplenism", "Lack of iron absorption from the intestine", "Bone marrow suppression"], 
+            correct: 2, 
+            explanation: "الأنيميا الـ Microcytic سببها نقص امتصاص الحديد من الأمعاء (lack of iron absorption). [Page: 16]",
+            difficulty: "medium"
+        },
+        { 
+            question: "Why is Visceral Leishmaniasis colloquially known as 'Black fever' or 'Kala-azar'?", 
+            options: ["Because it causes black vomit", "Because the skin becomes darkly pigmented", "Because it is transmitted by the black sand fly", "Because it causes necrosis of the liver"], 
+            correct: 1, 
+            explanation: "المرض بيتسمى الحمى السوداء (Black fever) لأن لون جلد المريض بيبقى غامق جداً (darkly pigmented). [Page: 17]",
+            difficulty: "easy"
+        },
+        { 
+            question: "A patient who was treated for Visceral Leishmaniasis 2 years ago returns to the clinic with nodular skin lesions. He has no fever or organomegaly. What is the most likely diagnosis?", 
+            options: ["Primary Leishmanioma", "Cutaneous leishmaniasis from a new sand fly bite", "Post kala-azar dermal leishmaniasis (PKDL)", "Secondary bacterial skin infection"], 
+            correct: 2, 
+            explanation: "الـ PKDL (Post kala-azar dermal leishmaniasis) بيظهر بعد العلاج بـ 6 شهور لـ 5 سنين على هيئة طفح جلدي وعقد. [Page: 18]",
+            difficulty: "hard"
+        },
+        { 
+            question: "What is the pathogenesis behind Post Kala-azar Dermal Leishmaniasis (PKDL)?", 
+            options: ["Re-infection from a new sand fly bite", "Migration of the parasites from viscera to the skin", "Autoimmune reaction to dead parasites", "Allergic reaction to antileishmanial drugs"], 
+            correct: 1, 
+            explanation: "الـ PKDL بيحصل لأن الطفيليات بتهاجر من الأحشاء (viscera) وتروح تستخبى في الجلد (skin). [Page: 18]",
+            difficulty: "medium"
+        },
+        { 
+            question: "What is the usual outcome of severe, untreated Visceral Leishmaniasis?", 
+            options: ["Spontaneous recovery within 6 months", "Chronic asymptomatic carrier state", "Fatal, either directly from the disease or concurrent infections like pneumonia", "Development of lifelong immunity with no complications"], 
+            correct: 2, 
+            explanation: "الحالات الشديدة لو متعالجتش بتكون مميتة (Fatal)، سواء من المرض نفسه أو من عدوى ثانوية زي الالتهاب الرئوي (pneumonia). [Page: 18]",
+            difficulty: "easy"
+        },
+        { 
+            question: "To definitively diagnose Visceral Leishmaniasis via microscopy, which stain is utilized to detect amastigotes?", 
+            options: ["Gram stain", "Acid-fast stain", "Giemsa stain", "Silver stain"], 
+            correct: 2, 
+            explanation: "صبغة الجيمزا (Giemsa stain) هي اللي بتستخدم لصبغ وتوضيح الـ amastigotes تحت الميكروسكوب. [Page: 19]",
+            difficulty: "medium"
+        },
+        { 
+            question: "Which of the following specimens is typically used to detect Giemsa stained-amastigotes in a patient suspected of having Visceral Leishmaniasis?", 
+            options: ["Sputum smear", "Bone marrow aspiration", "Urine sample", "Stool sample"], 
+            correct: 1, 
+            explanation: "عينة نخاع العظم (Bone marrow aspiration) هي من أهم وأشهر العينات اللي بندور فيها على الـ amastigotes، بالإضافة لثقب الطحال أو الغدد الليمفاوية. [Page: 19]",
+            difficulty: "medium"
+        },
+        { 
+            question: "If a doctor decides to culture a patient's sample to look for Leishmania, which specific medium is used?", 
+            options: ["MacConkey agar", "Blood agar", "Novy-MacNeal-Nicolle (NNN) medium", "Sabouraud dextrose agar"], 
+            correct: 2, 
+            explanation: "المزرعة المخصصة لليشمانيا اسمها NNN (Novy-MacNeal-Nicolle) medium. [Page: 20]",
+            difficulty: "easy"
+        },
+        { 
+            question: "In the diagnostic method of animal inoculation for Visceral Leishmaniasis, which animal is typically used?", 
+            options: ["White mouse", "Guinea pig", "Hamster", "Rabbit"], 
+            correct: 2, 
+            explanation: "حيوان الهامستر (Hamster) هو الحيوان المستخدم لزرع عينات الليشمانيا عشان نشوف الـ amastigotes. [Page: 20]",
+            difficulty: "medium"
+        },
+        { 
+            question: "A suspected Kala-azar patient with an active, ongoing infection undergoes the Leishmanin skin test (Montenegro test). What result do you expect and why?", 
+            options: ["Positive, due to active antibodies", "Negative, due to marked depression of cellular immune response", "Positive, indicating high parasite load", "Negative, because the test is only for malaria"], 
+            correct: 1, 
+            explanation: "أثناء العدوى النشطة (active infection)، مناعة المريض الخلوية بتكون ضعيفة جداً (marked depression of cellular immune response) فالاختبار بيطلع سلبي (Negative). [Page: 21]",
+            difficulty: "hard"
+        },
+        { 
+            question: "What does a POSITIVE Leishmanin skin test (Montenegro test) indicate?", 
+            options: ["The patient is currently dying of Kala-azar", "The patient has a concurrent pneumonia infection", "Past infection, as it becomes positive 6-8 weeks after cure", "The patient needs immediate chemotherapy"], 
+            correct: 2, 
+            explanation: "الاختبار بيكون إيجابي (Positive) بس لو المريض خف وبقى عنده مناعة سابقة (past infection)، وبيظهر بعد 6-8 أسابيع من الشفاء. [Page: 21]",
+            difficulty: "medium"
+        },
+        { 
+            question: "The utility of Molecular diagnosis (like PCR) in Visceral Leishmaniasis primarily helps in:", 
+            options: ["Testing the drug resistance of the parasite", "Species identification of Leishmania", "Measuring the amount of vitamin B12", "Visualizing the dancing sign"], 
+            correct: 1, 
+            explanation: "التشخيص الجزيئي (Molecular diagnosis) بنستفيد منه جداً في معرفة وتحديد فصيلة الليشمانيا (Species identification). [Page: 21]",
+            difficulty: "medium"
+        },
+        { 
+            question: "A Complete Blood Count (CBC) is performed on a Kala-azar patient. Which combination of findings (Aplastic anemia) is most indicative of this disease?", 
+            options: ["Macrocytic anemia, leukocytosis, and thrombocytosis", "Normocytic normochromic anemia, leucopenia, and thrombocytopenia", "Microcytic anemia and normal WBC count", "Polycythemia and leukocytosis"], 
+            correct: 1, 
+            explanation: "مرض الكالا آزار بيضرب نخاع العظم، فبيعمل (Aplastic anemia) ودي بتشمل 3 حاجات مع بعض: أنيميا، نقص كرات الدم البيضاء، ونقص الصفائح الدموية. [Page: 21]",
+            difficulty: "hard"
+        },
+        { 
+            question: "A lab technician accidentally pricks his finger with a needle containing patient blood infected with Visceral Leishmaniasis. What stage of the parasite entered his body?", 
+            options: ["Promastigote", "Sporozoite", "Amastigote", "Filariform larva"], 
+            correct: 2, 
+            explanation: "في حالات العدوى في المعمل عن طريق الدم (Accidental infection in the laboratory)، الطور الموجود في الدم والمسبب للعدوى هو الـ Amastigote. [Page: 14]",
+            difficulty: "hard"
+        },
+        { 
+            question: "In the life cycle of Leishmania, the stage that divides and multiplies inside human cells (including macrophages) of various tissues is:", 
+            options: ["Promastigote", "Amastigote", "Epimastigote", "Oocyst"], 
+            correct: 1, 
+            explanation: "الطور اللي بيقدر يتكاثر (multiply in cells) جوة خلايا الإنسان هو الـ Amastigote. [Page: 13]",
+            difficulty: "easy"
+        },
+        { 
+            question: "Which of the following clinical signs in Visceral Leishmaniasis is related to the hematological system disturbance?", 
+            options: ["Diarrhea and dysentery", "Primary skin lesion", "Epistaxis and bleeding from gums", "Post kala-azar dermal leishmaniasis"], 
+            correct: 2, 
+            explanation: "نقص الصفائح الدموية (thrombocytopenia) اللي بيحصل في الكالا آزار بيؤدي لمشاكل نزيف زي رعاف الأنف ونزيف اللثة (Epistaxis and bleeding from gums). [Page: 17, 21]",
+            difficulty: "medium"
+        }
+    ];
+
+    let userAnswers = [];
+    let questionQueue = [];
+    let currentQueueIndex = 0;
+    let timer;
+    const timePerQuestion = 60; 
+
+    document.getElementById('quiz-title-display').innerText = quizTitle;
+
+    function startQuiz() {
+        if(mcqQuestions.length === 0) {
+            alert("No questions found! Please add questions to the array.");
+            return;
+        }
+
+        const selectedDifficulty = document.getElementById('difficulty-filter').value;
+        questionQueue = [];
+        
+        mcqQuestions.forEach((q, index) => {
+            if (selectedDifficulty === 'all' || q.difficulty === selectedDifficulty) {
+                questionQueue.push(index);
+            }
+        });
+
+        if(questionQueue.length === 0) {
+            alert("No questions available for the selected difficulty level.");
+            return;
+        }
+
+        userAnswers = new Array(mcqQuestions.length).fill(null);
+        currentQueueIndex = 0;
+        
+        document.getElementById('start-screen').classList.remove('active');
+        document.getElementById('quiz-screen').classList.add('active');
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        resetState();
+        let realIndex = questionQueue[currentQueueIndex];
+        const currentQuestion = mcqQuestions[realIndex];
+        
+        document.getElementById('question-text').innerText = "Q" + (currentQueueIndex + 1) + ". " + currentQuestion.question;
+        
+        const badge = document.getElementById('difficulty-badge');
+        badge.innerText = currentQuestion.difficulty || "unrated";
+        badge.className = "badge"; 
+        if(currentQuestion.difficulty === 'easy') badge.classList.add('badge-easy');
+        else if(currentQuestion.difficulty === 'medium') badge.classList.add('badge-medium');
+        else if(currentQuestion.difficulty === 'hard') badge.classList.add('badge-hard');
+        
+        const progressPercent = ((currentQueueIndex) / questionQueue.length) * 100;
+        document.getElementById('progress').style.width = progressPercent + "%";
+
+        document.getElementById('prev-btn').style.display = currentQueueIndex > 0 ? 'block' : 'none';
+
+        const container = document.getElementById('options-container');
+        container.innerHTML = '';
+
+        currentQuestion.options.forEach((option, index) => {
+            const button = document.createElement('button');
+            button.innerText = option;
+            button.classList.add('option-btn');
+            button.onclick = () => selectAnswer(index, button);
+            container.appendChild(button);
+        });
+
+        if (userAnswers[realIndex] !== null) {
+            document.getElementById('timer').innerText = '⏳ Saved Answer';
+            restoreAnswerState();
+        } else {
+            startTimer();
+        }
+    }
+
+    function resetState() {
+        clearInterval(timer);
+        document.getElementById('next-btn').style.display = 'none';
+        document.getElementById('explanation').style.display = 'none';
+        document.getElementById('timer').innerText = '';
+    }
+
+    function startTimer() {
+        let timeLeft = timePerQuestion;
+        document.getElementById('timer').innerText = `⏳ ${timeLeft}s`;
+        timer = setInterval(() => {
+            timeLeft--;
+            document.getElementById('timer').innerText = `⏳ ${timeLeft}s`;
+            if (timeLeft <= 0) {
+                clearInterval(timer);
+                let realIndex = questionQueue[currentQueueIndex];
+                userAnswers[realIndex] = -1; 
+                playSound('wrong');
+                restoreAnswerState();
+            }
+        }, 1000);
+    }
+
+    function selectAnswer(selectedIndex, btn) {
+        clearInterval(timer);
+        let realIndex = questionQueue[currentQueueIndex];
+        userAnswers[realIndex] = selectedIndex;
+        
+        const currentQuestion = mcqQuestions[realIndex];
+        if (selectedIndex === currentQuestion.correct) {
+            playSound('correct');
+        } else {
+            playSound('wrong');
+        }
+
+        restoreAnswerState();
+    }
+
+    function restoreAnswerState() {
+        let realIndex = questionQueue[currentQueueIndex];
+        const currentQuestion = mcqQuestions[realIndex];
+        const correctIndex = currentQuestion.correct;
+        const answeredIndex = userAnswers[realIndex];
+        const allButtons = document.querySelectorAll('.option-btn');
+
+        if (answeredIndex !== -1 && answeredIndex !== null) {
+            if (answeredIndex === correctIndex) {
+                allButtons[answeredIndex].classList.add('correct');
+            } else {
+                allButtons[answeredIndex].classList.add('wrong');
+                allButtons[correctIndex].classList.add('correct');
+            }
+        } else if (answeredIndex === -1) {
+            allButtons[correctIndex].classList.add('correct');
+        }
+
+        disableOptions();
+        showExplanation();
+        
+        const nextBtn = document.getElementById('next-btn');
+        nextBtn.style.display = 'block';
+        nextBtn.innerText = (currentQueueIndex === questionQueue.length - 1) ? "Finish Exam 🏁" : "Next Question ➡️";
+    }
+
+    function disableOptions() {
+        const allButtons = document.querySelectorAll('.option-btn');
+        allButtons.forEach(button => button.classList.add('disabled'));
+    }
+
+    function showExplanation() {
+        let realIndex = questionQueue[currentQueueIndex];
+        const currentQuestion = mcqQuestions[realIndex];
+        document.getElementById('explanation-text').innerText = currentQuestion.explanation;
+        document.getElementById('explanation').style.display = 'block';
+    }
+
+    function nextQuestion() {
+        if (currentQueueIndex < questionQueue.length - 1) {
+            currentQueueIndex++;
+            loadQuestion();
+        } else {
+            showResults();
+        }
+    }
+
+    function prevQuestion() {
+        if (currentQueueIndex > 0) {
+            currentQueueIndex--;
+            loadQuestion();
+        }
+    }
+
+    function showResults() {
+        document.getElementById('quiz-screen').classList.remove('active');
+        document.getElementById('result-screen').classList.add('active');
+        
+        let finalScore = 0;
+        let wrongIndices = [];
+        
+        questionQueue.forEach((realIndex) => {
+            if (userAnswers[realIndex] === mcqQuestions[realIndex].correct) {
+                finalScore++;
+            } else {
+                wrongIndices.push(realIndex);
+            }
+        });
+
+        const percentage = Math.round((finalScore / questionQueue.length) * 100);
+        document.getElementById('final-score').innerText = percentage + "%";
+        
+        let rank = "Fail (راسب)";
+        if (percentage >= 90) rank = "Excellent (ممتاز) 🌟";
+        else if (percentage >= 80) rank = "Very Good (جيد جداً) 👏";
+        else if (percentage >= 65) rank = "Good (جيد) 👍";
+        else if (percentage >= 50) rank = "Pass (مقبول) 😐";
+        
+        document.getElementById('rank-text').innerText = rank;
+
+        const selectedDifficulty = document.getElementById('difficulty-filter').options[document.getElementById('difficulty-filter').selectedIndex].text;
+        
+        const message = `Hello Dr. El-Sayed, I completed the exam: [${quizTitle}]\nMode: ${selectedDifficulty}\nScore: ${percentage}% (${finalScore}/${questionQueue.length})\nRank: ${rank}`;
+        const encodedMsg = encodeURIComponent(message);
+        
+        document.getElementById('tg-share').href = `https://t.me/ELBADAWI010?text=${encodedMsg}`;
+        document.getElementById('wa-share').href = `https://wa.me/201065615878?text=${encodedMsg}`;
+
+        const retryContainer = document.getElementById('retry-container');
+        if (wrongIndices.length > 0) {
+            retryContainer.style.display = 'block';
+            document.getElementById('retry-btn').innerText = `أعد محاولة الأسئلة الخاطئة (${wrongIndices.length}) 🔄`;
+            window.currentWrongIndices = wrongIndices;
+        } else {
+            retryContainer.style.display = 'none';
+        }
+    }
+
+    function retryMistakes() {
+        questionQueue = window.currentWrongIndices;
+        currentQueueIndex = 0;
+        
+        questionQueue.forEach(idx => userAnswers[idx] = null);
+        
+        document.getElementById('result-screen').classList.remove('active');
+        document.getElementById('quiz-screen').classList.add('active');
+        loadQuestion();
+    }
+
+    function playSound(type) {
+        const id = type === 'correct' ? 'sound-correct' : 'sound-wrong';
+        document.getElementById(id).play().catch(e => {});
+    }
+</script>
+</body>
+</html>
